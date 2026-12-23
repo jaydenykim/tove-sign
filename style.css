@@ -146,3 +146,12 @@ header{height:84px;position:static}header a,footer a{color:white;text-decoration
 .hero .btn.alt,.dock a+a{background:#25332e;color:white!important;border-color:#e4b868}
 .reading{max-width:840px;margin:auto;padding:60px 6% 80px;font-size:18px}.reading h2{margin:36px 0 8px}.reading p{margin:0 0 20px}.reading a:not(.btn){color:#80591e;text-decoration:underline}
 @media(max-width:800px){header{height:72px}header nav a:not(.btn){display:none}header .btn{padding:10px 13px}.hero{gap:26px}.hero .lede{font-size:16px}.hero .btn{padding:14px}.dock a{padding-bottom:calc(16px + env(safe-area-inset-bottom))}footer{padding-bottom:calc(54px + env(safe-area-inset-bottom))}}
+
+.hero .sample,.hero .hg{margin:0;background:none;border:0;padding:0}
+.hero .sample img{width:100%;max-height:430px;display:block;object-fit:contain}
+.hero .sample figcaption,.hero .hg figcaption{font:14px/1.45 Arial;color:#dedbd1;padding-top:12px}
+.hero .hgmain{background:#101817;border:none;aspect-ratio:16/9}
+.hero .hgt.on{border-color:#e4b868}
+.plan,.closing{padding:60px 6%}.plan{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.plan h2,.closing h2{margin:0}.plan p,.closing p{max-width:62ch;font-size:18px}.plan a{color:#80591e;font-weight:bold}.closing{background:#eeece4}
+@media(max-width:800px){.plan,.hero{grid-template-columns:1fr;gap:30px;padding:36px 6%}.hero .sample img{max-height:265px}.hero .hgmain{height:auto}.hero .btn{width:100%}.hero .ctas{margin-top:16px}.hero .lede{margin-bottom:18px}.hero h1{margin-bottom:14px}.hero .kick{margin-bottom:12px}}
