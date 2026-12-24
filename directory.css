@@ -1,0 +1,39 @@
+footer.base .directory {
+  display:grid;
+  flex:1 0 100%;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+  text-align:left;
+  padding-top:32px;
+  border-top:1px solid #ffffff38;
+  font:15px/1.5 Arial,sans-serif;
+}
+.directory b {display:block;color:var(--gold);margin-bottom:10px}
+footer.base .directory a {color:white;text-decoration:none;font-weight:400;padding:8px 0}
+footer.base .directory a:hover {text-decoration:underline}
+.inner .hero {background:#101817;color:white}
+.inner .hero .kick,.inner .hero h1 em {color:var(--gold)}
+.inner .hero .lede,.inner .hero .helper,.inner .hero figcaption {color:#ecefea}
+.inner .hero h1,.reading h1 {letter-spacing:-.04em!important;text-wrap:balance}
+.inner .hero>*,.plan>* {min-width:0;overflow-wrap:anywhere}
+.inner .hero figure {background:transparent;border:0;padding:0}
+.inner .hero .sample img {width:100%;max-height:430px;display:block;object-fit:contain}
+.inner .hero .hgmain {background:#101817;border:none}
+.inner .hero .hgt.on {border-color:var(--gold)}
+.reading {max-width:840px;margin:auto;padding:60px 6% 80px;font-size:18px}
+.reading h2 {margin:36px 0 8px}
+.reading p {margin:0 0 20px}
+.plan,.closing {padding:60px 6%}
+.plan {display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.plan h2,.closing h2 {margin:0}
+.plan p,.closing p {max-width:62ch;font-size:18px}
+.plan a,.reading p:not(.helper) a {color:var(--accent);font-weight:bold}
+.closing {background:#eeece4}
+@media(max-width:900px) {
+  footer.base .directory {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan,.closing {grid-template-columns:1fr;gap:30px;padding:36px 6%}
+  .inner .hero .sample img {max-height:265px}
+}
+@media(max-width:420px) {
+  footer.base .directory {grid-template-columns:1fr}
+}
