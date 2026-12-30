@@ -37,11 +37,20 @@ const active = source.replace(/const MEASUREMENT_ID = '[^']*';/,"const MEASUREME
     const {c,p,traffic}=await setup({width});
     assert.equal(traffic.length,0);
     assert.equal((await events(p)).length,0);
+    const notice=p.getByRole('complementary',{name:'Website analytics preferences'});
+    assert(await notice.isVisible());
+    const bounds=await notice.boundingBox(); assert(bounds.x>=0 && bounds.x+bounds.width<=width+1);
+    assert(await notice.getByRole('link',{name:'Privacy policy'}).isVisible());
+    await p.getByRole('button',{name:'Allow analytics'}).focus();
+    assert(await p.getByRole('button',{name:'Allow analytics'}).evaluate(el=>el===document.activeElement));
     const heroProject=p.locator('.hero [data-project]');
     await heroProject.click();
     assert.equal((await events(p)).length,0);
-    await p.getByRole('button',{name:'Allow analytics'}).click();
+    await p.getByRole('button',{name:'Allow analytics'}).focus();
+    await p.keyboard.press('Enter');
+    assert(await p.locator('h1').first().evaluate(el=>el===document.activeElement));
     await p.waitForFunction(()=>window.toveMeasurementLayer?.length>=5);
+    await p.waitForLoadState('networkidle');
     assert.equal(traffic.length,1);
     const q=await eventQueue(p);
     assert.deepEqual(q[0],[ 'consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}]);
@@ -64,12 +73,13 @@ const active = source.replace(/const MEASUREMENT_ID = '[^']*';/,"const MEASUREME
     await p.locator('#textDraft').click(); await p.locator('#mail').click();
     assert.deepEqual((await events(p)).slice(-2).map(x=>x[2].inquiry_action),['text','email']);
     await p.goto('https://tovesign.com/orange-county/');
+    await p.waitForLoadState('networkidle');
     assert.equal(traffic.length,2);
     assert.equal((await events(p))[0][2].page_location,'https://tovesign.com/orange-county/');
     await p.getByRole('button',{name:'Analytics preferences'}).click();
-    await p.getByRole('button',{name:'No thanks'}).click();
+    await Promise.all([p.waitForNavigation(),p.getByRole('button',{name:'No thanks'}).click()]);
     await p.waitForFunction(()=>localStorage.getItem('toveAnalyticsConsent-v1')==='denied');
-    await p.reload();
+    await p.waitForLoadState('networkidle');
     assert.equal(traffic.length,2); assert.equal((await events(p)).length,0);
     await c.close(); console.log('PASS consent gating, CTA attribution, privacy, navigation, withdrawal',width);passes++;
   }

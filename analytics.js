@@ -87,14 +87,14 @@
     return el;
   };
   const style = make('style');
-  style.textContent = '.tove-analytics{box-sizing:border-box;padding:10px 16px;background:#f6f5f1;color:#171e1d;border-bottom:1px solid #c9c9c2;font:14px/1.45 system-ui,sans-serif;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.tove-analytics[hidden]{display:none!important}.tove-analytics p{margin:0;max-width:600px}.tove-analytics a{color:inherit;text-decoration:underline}.tove-analytics button,.tove-analytics-settings{font:inherit;min-height:44px;cursor:pointer;border:1px solid currentColor;padding:8px 12px;border-radius:5px;background:transparent;color:inherit}.tove-analytics button:focus-visible,.tove-analytics-settings:focus-visible{outline:2px solid #1d6ba8;outline-offset:3px}.tove-analytics-settings{font-size:13px;justify-self:start;align-self:start}';
+  style.textContent = '.tove-analytics{box-sizing:border-box;padding:10px 16px;background:#f6f5f1;color:#171e1d;border-bottom:1px solid #c9c9c2;font:14px/1.45 system-ui,sans-serif;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.tove-analytics[hidden]{display:none!important}.tove-analytics p{margin:0;max-width:600px;color:inherit;font:inherit}.tove-analytics a{color:inherit;text-decoration:underline}.tove-analytics button,.tove-analytics-settings{font:inherit;min-height:44px;cursor:pointer;border:1px solid currentColor;padding:8px 12px;border-radius:5px;background:transparent;color:inherit}.tove-analytics button:focus-visible,.tove-analytics-settings:focus-visible{outline:2px solid #1d6ba8;outline-offset:3px}.tove-analytics-settings{font-size:13px;justify-self:start;align-self:start}';
   document.head.append(style);
   const notice = make('aside');
   notice.className = 'tove-analytics';
   notice.setAttribute('aria-label','Website analytics preferences');
   const message = make('p','With your permission, Google Analytics uses analytics cookies and page and interaction data to help us improve this site. Your choice does not affect estimates. We do not send estimate details or message contents to Analytics. You can change your choice in Analytics preferences. ');
-  const policy = make('a','How Google uses data');
-  policy.href = 'https://policies.google.com/technologies/partner-sites';
+  const policy = make('a','Privacy policy');
+  policy.href = '/privacy-policy/';
   message.append(policy);
   const allow = make('button','Allow analytics');
   const decline = make('button','No thanks');
@@ -114,6 +114,7 @@
     notice.hidden = !open;
     settings.setAttribute('aria-expanded',String(open));
   }
+  let openedFromSettings = false;
   function choose(value) {
     saveChoice(value);
     if (value === 'granted' && !privacyControl()) {
@@ -121,13 +122,19 @@
       initialize();
     } else stop();
     show(false);
-    settings.focus({preventScroll:true});
+    if (openedFromSettings) settings.focus();
+    else {
+      const next = document.querySelector('main h1') || document.querySelector('h1');
+      if (next) { next.setAttribute('tabindex','-1'); next.focus({preventScroll:true}); }
+    }
+    openedFromSettings = false;
   }
   allow.addEventListener('click',()=>choose('granted'));
   decline.addEventListener('click',()=>choose('denied'));
   settings.addEventListener('click',()=>{
     show(notice.hidden);
-    if (!notice.hidden) decline.focus({preventScroll:false});
+    openedFromSettings = !notice.hidden;
+    if (openedFromSettings) decline.focus();
   });
   if (privacyControl()) {
     message.textContent = 'Analytics is off because your browser has enabled Global Privacy Control.';

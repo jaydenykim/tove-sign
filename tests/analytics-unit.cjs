@@ -74,12 +74,18 @@ for(const [config,label,expected] of [
   assert.equal(e.events[0][2].send_to,'G-MX5CD0QMQR');
   console.log('PASS verified destination in mocked tag, cookie notice, explicit consent');
 }
-const files=fs.readdirSync(base,{withFileTypes:true}).filter(f=>f.isDirectory()&&fs.existsSync(path.join(base,f.name,'index.html'))).map(f=>path.join(f.name,'index.html')).concat('index.html');
+const files=fs.readdirSync(base,{withFileTypes:true}).filter(f=>f.isDirectory()&&f.name!=='privacy-policy'&&fs.existsSync(path.join(base,f.name,'index.html'))).map(f=>path.join(f.name,'index.html')).concat('index.html');
 assert.equal(files.length,22);
 for(const file of files) {
  const html=fs.readFileSync(path.join(base,file),'utf8');
  assert.equal((html.match(/<script src="\/analytics\.js\?v=1" defer>/g)||[]).length,1,file);
  assert.equal((html.match(/<script src="\/pricing\.js\?v=3" defer>/g)||[]).length,1,file);
  assert(html.indexOf('/analytics.js?v=1')<html.indexOf('/pricing.js?v=3'),file);
+ assert.equal((html.match(/href="\/privacy-policy\/"/g)||[]).length,1,file);
 }
 console.log('PASS 22 canonical routes include analytics once before pricing');
+
+const policy=fs.readFileSync(path.join(base,'privacy-policy','index.html'),'utf8');
+assert(policy.includes('Google Analytics only after you choose to allow analytics'));
+assert(!policy.includes('analytics.js'));
+console.log('PASS static policy links, no analytics on policy page');
