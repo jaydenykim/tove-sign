@@ -61,6 +61,19 @@ for(const [config,label,expected] of [
 ]) {
   const e=testEnv(config);assert.equal(e.tags.length,expected);console.log('PASS '+label);
 }
+// Verify the registered production ID is used by the actual source in an isolated mock.
+{
+  const e=testEnv({source:script});
+  assert.equal(e.tags.length,0);
+  const notice=e.nodes.find(n=>n.tag==='p' && n.textContent.includes('analytics cookies'));
+  assert(notice && notice.textContent.includes('Your choice does not affect estimates'));
+  e.find('Allow analytics').click();
+  assert.equal(e.tags.length,1);
+  assert.equal(e.tags[0].src,'https://www.googletagmanager.com/gtag/js?id=G-MX5CD0QMQR&l=toveMeasurementLayer');
+  assert.equal(e.queue[3][1],'G-MX5CD0QMQR');
+  assert.equal(e.events[0][2].send_to,'G-MX5CD0QMQR');
+  console.log('PASS verified destination in mocked tag, cookie notice, explicit consent');
+}
 const files=fs.readdirSync(base,{withFileTypes:true}).filter(f=>f.isDirectory()&&fs.existsSync(path.join(base,f.name,'index.html'))).map(f=>path.join(f.name,'index.html')).concat('index.html');
 assert.equal(files.length,22);
 for(const file of files) {
