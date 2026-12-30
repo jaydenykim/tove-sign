@@ -75,15 +75,20 @@
   };
   form.hidden = false;
   // Optional analytics hook. Never include any form fields or message contents.
-  function track(action) {
-    (window.dataLayer ||= []).push({event:'tove_inquiry',action,page,width,channel});
+  function track(action, estimateEntry = null) {
+    // Clear the entry on other actions so a previous click cannot carry over.
+    (window.dataLayer ||= []).push({event:'tove_inquiry',action,page,width,channel,estimate_entry:estimateEntry});
   }
   document.addEventListener('click',e=>{
     const a=e.target.closest('a');
     if(!a) return;
     const action=a.hasAttribute('data-bid')?'bid_email':({'sms:':'text','mailto:':'email','tel:':'call'})[a.protocol] ||
       (a.hash==='#quote'?'estimate_start':'');
-    if(action) track(action);
+    if (action === 'estimate_start') {
+      track(action, a.hasAttribute('data-project') ? 'project' : 'standard');
+    } else if (action) {
+      track(action);
+    }
   });
   form.addEventListener('submit',()=>track('draft_prepared'));
 })();
