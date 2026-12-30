@@ -65,8 +65,13 @@ const active = source.replace(/const MEASUREMENT_ID = '[^']*';/,"const MEASUREME
     const track=(await events(p)).filter(x=>x[1]==='tove_inquiry');
     assert.equal(track.length,2); assert.equal(track[0][2].estimate_entry,'project'); assert.equal(track[1][2].estimate_entry,'standard');
     assert.equal(track[0][2].viewport,width===390?'mobile':'desktop');
-    for (const [key,value] of [['business','Private Business'],['city','Private City'],['contact','private@example.invalid']]) await p.locator('#estimate [name="'+key+'"]').fill(value);
-    await p.locator('#estimate').evaluate(form=>form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+    for (const [key,value] of [['business','Private Business'],['city','Private City'],['timing','Flexible'],['contact','private@example.invalid']]) await p.locator('#estimate [name="'+key+'"]').fill(value);
+    // Exercise real validation, blur/change and submit ordering. A synthetic submit
+    // left the contact input focused, so the later blur could hide the preview.
+    await p.getByRole('button',{name:'Preview my request'}).click();
+    assert(await p.locator('#preview').isVisible());
+    assert(await p.locator('#textDraft').isVisible());
+    assert(await p.locator('#mail').isVisible());
     const draft=await p.locator('#draft').inputValue(); assert(draft.includes('Private Business'));
     const all=await eventQueue(p);
     assert.equal(all.at(-1)[2].inquiry_action,'draft_prepared');
