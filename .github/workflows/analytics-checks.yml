@@ -1,0 +1,36 @@
+name: Analytics release checks
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'analytics.js'
+      - 'pricing.js'
+      - 'tests/analytics*.cjs'
+      - 'privacy-policy/**'
+      - '**/index.html'
+      - '.github/workflows/analytics-checks.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  no-send-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static and consent tests
+        run: node tests/analytics-unit.cjs
+      - name: Install browser test dependency
+        run: npm install --no-save --package-lock=false playwright@1.62.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Rendered no-send tests
+        run: node tests/analytics.cjs
