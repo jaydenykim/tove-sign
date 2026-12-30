@@ -12,7 +12,7 @@ footer.base .directory {
 footer.base .directory a {color:white;text-decoration:none;font-weight:400;padding:8px 0}
 footer.base .directory a:hover {text-decoration:underline}
 .inner .hero {background:#101817;color:white}
-.inner .hero .kick,.inner .hero h1 em {color:var(--gold)}
+.inner .hero .kick,.inner .hero h1 em,.inner .hero figcaption .worklink {color:var(--gold)}
 .inner .hero .lede,.inner .hero .helper,.inner .hero figcaption {color:#ecefea}
 .inner .hero h1,.reading h1 {letter-spacing:-.04em!important;text-wrap:balance}
 .inner .hero>*,.plan>* {min-width:0;overflow-wrap:anywhere}
