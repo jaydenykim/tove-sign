@@ -1,9 +1,6 @@
 name: Analytics release checks
 
 on:
-  push:
-    branches:
-      - analytics/consent-gated-measurement
   pull_request:
     branches:
       - main

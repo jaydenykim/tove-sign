@@ -87,5 +87,6 @@ console.log('PASS 22 canonical routes include analytics once before pricing');
 
 const policy=fs.readFileSync(path.join(base,'privacy-policy','index.html'),'utf8');
 assert(policy.includes('Google Analytics only after you choose to allow analytics'));
+assert(policy.includes('We do not share inquiry details with service providers or other parties, sell them, or retain them after those purposes are complete.'));
 assert(!policy.includes('analytics.js'));
 console.log('PASS static policy links, no analytics on policy page');

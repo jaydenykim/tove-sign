@@ -58,7 +58,10 @@ const active = source.replace(/const MEASUREMENT_ID = '[^']*';/,"const MEASUREME
     assert.equal(q.find(x=>x[0]==='config')[2].send_page_view,false);
     assert.equal((await events(p)).filter(x=>x[1]==='page_view').length,1);
     await heroProject.click();
-    await p.locator('.hero .requestPrice').click();
+    // The desktop estimate button is intentionally hidden at mobile widths.
+    const standardEstimate=p.locator(width<=950?'.hero .mobileBid a[href="#quote"]':'.hero .requestPrice');
+    assert(await standardEstimate.isVisible());
+    await standardEstimate.click();
     const track=(await events(p)).filter(x=>x[1]==='tove_inquiry');
     assert.equal(track.length,2); assert.equal(track[0][2].estimate_entry,'project'); assert.equal(track[1][2].estimate_entry,'standard');
     assert.equal(track[0][2].viewport,width===390?'mobile':'desktop');
