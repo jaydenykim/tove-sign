@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  // Set only to the verified Tove Sign web stream ID before release.
-  const MEASUREMENT_ID = '';
+  // Verified public measurement ID for the dedicated Tove Sign web stream.
+  const MEASUREMENT_ID = 'G-MX5CD0QMQR';
   if (!/^G-[A-Z0-9]+$/.test(MEASUREMENT_ID)) return;
   if (location.protocol !== 'https:' || location.hostname !== 'tovesign.com') return;
 
@@ -92,7 +92,7 @@
   const notice = make('aside');
   notice.className = 'tove-analytics';
   notice.setAttribute('aria-label','Website analytics preferences');
-  const message = make('p','Optional Google Analytics helps us understand how customers use this site. Your choice does not affect estimates. We do not send estimate details or message contents to Analytics. ');
+  const message = make('p','With your permission, Google Analytics uses analytics cookies and page and interaction data to help us improve this site. Your choice does not affect estimates. We do not send estimate details or message contents to Analytics. You can change your choice in Analytics preferences. ');
   const policy = make('a','How Google uses data');
   policy.href = 'https://policies.google.com/technologies/partner-sites';
   message.append(policy);
